@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Mural Interativo de Convivência Escolar — Saúde Mental &amp; Respeito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Semantic extensions harmonized with Canopy */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+      --error-container: #f9e1e0;
+      --on-error-container: #7c1c1a;
+      --warning-container: #f2d4a7;
+      --on-warning-container: #6e3f0c;
+      --surface-card-elevated: #fdfaf4;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-sm: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-strong: 2px solid var(--outline-variant);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+      --caution-stripe: repeating-linear-gradient(
+        -45deg,
+        var(--tertiary-container),
+        var(--tertiary-container) 10px,
+        var(--surface-container-high) 10px,
+        var(--surface-container-high) 20px
+      );
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Header block */
+    .mural-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .header-title-wrap {
+      max-width: 66ch;
+    }
+    .header-lede {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Almanac 11-month school year strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-strip-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      border: none;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .season-cell:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .season-cell.has-data {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-warning {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-warning:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .badge-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-red {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Hero asymmetric grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    /* CIPA Satirical Safety Plaque */
+    .cipa-stripe {
+      height: 10px;
+      border-radius: var(--rounded-sm);
+      background: var(--caution-stripe);
+    }
+    .cipa-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .cipa-counter-box {
+      background: var(--surface-card-elevated);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      border: var(--border-soft);
+    }
+    .cipa-number-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      text-align: center;
+    }
+    .cipa-number-badge.is-zero {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .cipa-big-num {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .cipa-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: var(--space-xs);
+    }
+    .cipa-copy h2 {
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+    .cipa-sub {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin-top: var(--space-xs);
+    }
+
+    .cipa-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .cipa-stat-tile {
+      background: var(--surface-card-elevated);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+    }
+    .cipa-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .cipa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .inline-drawer {
+      background: var(--surface-card-elevated);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inline-drawer[hidden] {
+      display: none;
+    }
+
+    /* Thermometer Overview Card */
+    .thermo-summary-layout {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .thermo-svg-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .thermo-metrics-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .metric-mini {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+    }
+    .metric-mini-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+    }
+
+    /* Section layouts */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-balanced {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Form controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    label.field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card-elevated);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.4;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* Thermometer 5-level selector */
+    .climate-levels {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .climate-option {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background: var(--surface-card-elevated);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .climate-option:hover {
+      background: var(--surface-container);
+    }
+    .climate-option.is-selected[data-tone="green"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .climate-option.is-selected[data-tone="ochre"] {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .climate-option.is-selected[data-tone="red"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .climate-option-title {
+      font-weight: 700;
+      display: block;
+    }
+    .climate-option-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .climate-option.is-selected .climate-option-desc {
+      color: inherit;
+      opacity: 0.9;
+    }
+
+    /* Emotion Tally Grid (Reunião 7) */
+    .emotion-tally-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .emotion-chip-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      background: var(--surface-card-elevated);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+    }
+    .emotion-chip-control.has-votes {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .emotion-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .tally-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tally-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-sm);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tally-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tally-count {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-width: 1.5ch;
+      text-align: center;
+    }
+
+    /* Emotion chart & History feed */
+    .chart-box {
+      min-height: 180px;
+      background: var(--surface-card-elevated);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 36px;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-xs);
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-sm);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-sm);
+      background: var(--data-1);
+    }
+    .bar-fill.tone-ochre { background: var(--data-2); }
+    .bar-fill.tone-red { background: var(--data-3); }
+
+    .log-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .log-item {
+      background: var(--surface-card-elevated);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .log-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Linha Vermelha & Linha Verde Cards */
+    .line-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border-left: 6px solid var(--primary);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .line-card.is-red {
+      border-left-color: var(--error);
+    }
+    .line-card.is-green {
+      border-left-color: var(--primary);
+    }
+    .agreement-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .agreement-item {
+      background: var(--surface-card-elevated);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .agreement-item.is-focused {
+      border-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .agreement-content {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .agreement-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    /* 4-Step Protocol & Mensagem-Eu Builder */
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .i-message-preview {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Status message */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-banner.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    /* Empty states */
+    .empty-state {
+      background: var(--surface-card-elevated);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: left;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .mural-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Container & Mobile Responsiveness */
+    @media (max-width: 820px) {
+      .hero-grid,
+      .two-col-asymmetric {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .cipa-counter-box {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .thermo-summary-layout {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 90px minmax(0, 1fr) 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER + ALMANAC STRIP -->
+    <header class="mural-header">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <span class="kicker">Saúde Mental &amp; Convivência Escolar • Ciclo Contínuo</span>
+          <h1>Mural Interativo de Convivência</h1>
+          <p class="header-lede">
+            Espaço vivo da turma para registrar o clima emocional da sala, acompanhar nossa placa preventiva de convivência e mediar conflitos com base nos combinados éticos pactuados ao longo do ano letivo.
+          </p>
+          <div class="header-meta-row">
+            <span class="badge badge-green">9º Ano • Ensino Fundamental</span>
+            <span class="badge">Colégio Estadual Pioneiros • SEED-PR</span>
+            <span class="badge badge-ochre" id="active-period-badge">Ano Letivo: Dezembro</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportMuralCsv()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            Exportar Registros (CSV)
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset-mural-btn" onclick="handleResetMural(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            Reiniciar Mural
+          </button>
+        </div>
+      </div>
+
+      <!-- Canopy 11-month academic cycle strip -->
+      <nav class="season-strip" aria-label="Meses do ano letivo">
+        <div class="season-strip-info">
+          <span class="mono-label">Ciclo do Ano Letivo</span>
+          <span class="mono-label" id="month-summary-label">0 medições registradas</span>
+        </div>
+        <div class="season-cells" id="season-cells"></div>
+      </nav>
+    </header>
+
+    <!-- HERO ROW: SATIRICAL WORKPLACE-SAFETY BOARD + THERMOMETER OVERVIEW -->
+    <section class="hero-grid" aria-label="Painel principal de convivência">
+      <!-- Satirical Workplace Safety Plaque -->
+      <article class="card is-leaf-highlight">
+        <div class="cipa-stripe" aria-hidden="true"></div>
+        <div class="cipa-header">
+          <span class="mono-label">Placa da CIPA Escolar • Segurança Interpessoal</span>
+          <span class="badge badge-green" id="cipa-status-badge">Aguardando início</span>
+        </div>
+
+        <div class="cipa-counter-box">
+          <div class="cipa-number-badge" id="cipa-number-badge">
+            <span class="cipa-big-num" id="days-current">0</span>
+            <span class="cipa-unit" id="days-unit">dias</span>
+          </div>
+          <div class="cipa-copy">
+            <h2>Dias Sem Acidentes de Convivência</h2>
+            <p class="cipa-sub">
+              Contagem de dias sem piadas pejorativas, exclusão deliberada ou silêncio cúmplice.
+              <strong>Respeito é EPI obrigatório na sala de aula.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="cipa-stats-row">
+          <div class="cipa-stat-tile">
+            <span class="mono-label">Recorde da Turma</span>
+            <div class="cipa-stat-val"><span id="days-record">0</span> dias</div>
+          </div>
+          <div class="cipa-stat-tile">
+            <span class="mono-label">Última Atualização</span>
+            <div class="cipa-stat-val" id="cipa-last-update">Ainda não iniciado</div>
+          </div>
+          <div class="cipa-stat-tile">
+            <span class="mono-label">Total de Incidentes</span>
+            <div class="cipa-stat-val" id="incidents-total">0</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="cipa-header" style="margin-bottom: var(--space-xs);">
+            <span class="mono-label" id="milestone-label">Próxima meta: 15 dias (checagem quinzenal)</span>
+            <span class="mono-label" id="milestone-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="milestone-progressbar">
+            <div class="progress-fill" id="milestone-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="cipa-actions">
+          <button type="button" class="btn btn-primary" onclick="incrementSafeDay()">
+            <i data-lucide="shield-check" width="18" height="18" aria-hidden="true"></i>
+            +1 Dia Sem Acidentes
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="toggleDrawer('adjust-days-drawer')">
+            <i data-lucide="sliders-horizontal" width="18" height="18" aria-hidden="true"></i>
+            Atualizar Contagem
+          </button>
+          <button type="button" class="btn btn-danger" onclick="toggleDrawer('incident-drawer')">
+            <i data-lucide="alert-triangle" width="18" height="18" aria-hidden="true"></i>
+            Registrar Acidente (Zerar)
+          </button>
+        </div>
+
+        <div id="cipa-feedback" class="status-banner" hidden aria-live="polite"></div>
+
+        <!-- Inline drawer: manual adjustment -->
+        <div id="adjust-days-drawer" class="inline-drawer" hidden>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="manual-days-input">Definir contagem atual de dias</label>
+              <input type="number" id="manual-days-input" min="0" max="365" value="0">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="applyManualDays()">Salvar Contagem</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleDrawer('adjust-days-drawer')">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- Inline drawer: log coexistence incident (resets current streak, preserves record) -->
+        <div id="incident-drawer" class="inline-drawer" hidden>
+          <h3>Registrar Acidente de Convivência</h3>
+          <p class="cipa-sub">
+            O contador atual volta para 0, mas o <strong>Recorde da Turma</strong> permanece salvo. Nomear o ocorrido sem culpar indivíduos ajuda a reconstruir o acordo.
+          </p>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="incident-type">Tipo de acidente observado</label>
+              <select id="incident-type">
+                <option value="Piada pejorativa / Capacitismo">Piada pejorativa / Capacitismo</option>
+                <option value="Exclusão deliberada em grupo">Exclusão deliberada em grupo</option>
+                <option value="Plateia cúmplice / Invalidar dor ('mimimi')">Plateia cúmplice / Invalidar dor ("mimimi")</option>
+                <option value="Agressão verbal ou cyberbullying">Agressão verbal ou cyberbullying</option>
+                <option value="Outro desconforto na convivência">Outro desconforto na convivência</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="incident-repair">Resposta pactuada (Linha Verde)</label>
+              <select id="incident-repair">
+                <option value="Roda de escuta ativa e validação do colega">Roda de escuta ativa e validação do colega</option>
+                <option value="Aplicação da Mensagem-Eu sem exposição punitiva">Aplicação da Mensagem-Eu sem exposição punitiva</option>
+                <option value="Reorganização de grupos para inclusão ativa">Reorganização de grupos para inclusão ativa</option>
+                <option value="Pactuação de novo limite no mural">Pactuação de novo limite no mural</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="incident-note">Registro pedagógico (sem citar nomes para expor estudantes)</label>
+            <input type="text" id="incident-note" placeholder="Ex.: Comentário em tom de brincadeira durante atividade em dupla">
+          </div>
+          <div class="cipa-actions">
+            <button type="button" class="btn btn-danger" onclick="submitIncident()">Confirmar Registro e Zerar Contador</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleDrawer('incident-drawer')">Cancelar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Thermometer Overview Summary Card -->
+      <article class="card is-interactive">
+        <div>
+          <span class="kicker">Leitura Atual da Turma</span>
+          <h2>Termômetro da Sala</h2>
+        </div>
+
+        <div class="thermo-summary-layout">
+          <div class="thermo-svg-wrap" aria-hidden="true">
+            <svg width="78" height="220" viewBox="0 0 78 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- Reference zone ticks -->
+              <line x1="56" y1="30" x2="68" y2="30" stroke="var(--primary)" stroke-width="2" />
+              <line x1="56" y1="62" x2="65" y2="62" stroke="var(--primary)" stroke-width="2" />
+              <line x1="56" y1="94" x2="68" y2="94" stroke="var(--tertiary)" stroke-width="2" />
+              <line x1="56" y1="126" x2="65" y2="126" stroke="var(--error)" stroke-width="2" />
+              <line x1="56" y1="158" x2="68" y2="158" stroke="var(--error)" stroke-width="2" />
+              <!-- Outer tube -->
+              <rect x="24" y="16" width="26" height="156" rx="13" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+              <circle cx="37" cy="184" r="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+              <!-- Mercury fill -->
+              <rect id="thermo-mercury-bar" x="29" y="138" width="16" height="36" rx="8" fill="var(--primary)" />
+              <circle id="thermo-mercury-bulb" cx="37" cy="184" r="18" fill="var(--primary)" />
+            </svg>
+          </div>
+
+          <div class="thermo-metrics-stack">
+            <div class="metric-mini">
+              <span class="mono-label">Estado Mais Recente</span>
+              <div class="metric-mini-value" id="thermo-latest-label">Sem medições ainda</div>
+              <span class="cipa-sub" id="thermo-latest-note">Registre abaixo o clima de hoje.</span>
+            </div>
+            <div class="metric-mini">
+              <span class="mono-label">Média do Período</span>
+              <div class="metric-mini-value" id="thermo-avg-score">—</div>
+            </div>
+            <div class="metric-mini">
+              <span class="mono-label">Sentimentos em Destaque</span>
+              <div class="cipa-sub" id="thermo-top-emotions" style="margin-top: var(--space-xs);">Nenhum voto emocional registrado.</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="cipa-sub">
+          A constatação visual de que estresse ou desconforto são compartilhados reduz a sensação de isolamento e fortalece o cuidado coletivo.
+        </p>
+      </article>
+    </section>
+
+    <!-- SECTION 2: TERMÔMETRO DA SALA (REGISTRO + HISTÓRICO / GRÁFICO EMOCIONAL) -->
+    <section class="section-block" aria-labelledby="heading-termometro">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">Dinâmica Contínua • Mapeamento do Clima &amp; Emoções</span>
+          <h2 id="heading-termometro">Registrar Clima e Humor da Turma</h2>
+        </div>
+        <span class="mono-label">Baseado no Termômetro da Convivência e Mapeamento Emocional</span>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <!-- Input Panel -->
+        <article class="card is-interactive">
+          <div class="field-group">
+            <label class="field-label">1. Como está o clima da sala hoje?</label>
+            <div class="climate-levels" id="climate-selector" role="radiogroup" aria-label="Nível do clima da sala">
+              <button type="button" class="climate-option is-selected" data-level="5" data-tone="green" onclick="selectClimateLevel(5)" role="radio" aria-checked="true">
+                <span>
+                  <span class="climate-option-title">5 • Clima Acolhedor (Aproxima)</span>
+                  <span class="climate-option-desc">Pertencimento, validação mútua e inclusão ativa de colegas.</span>
+                </span>
+                <span class="badge badge-green">Verde</span>
+              </button>
+              <button type="button" class="climate-option" data-level="4" data-tone="green" onclick="selectClimateLevel(4)" role="radio" aria-checked="false">
+                <span>
+                  <span class="climate-option-title">4 • Clima Tranquilo (Prevenção)</span>
+                  <span class="climate-option-desc">Convivência respeitosa; divergências tratadas com diálogo.</span>
+                </span>
+                <span class="badge badge-green">Verde</span>
+              </button>
+              <button type="button" class="climate-option" data-level="3" data-tone="ochre" onclick="selectClimateLevel(3)" role="radio" aria-checked="false">
+                <span>
+                  <span class="climate-option-title">3 • Clima em Alerta (Atenção)</span>
+                  <span class="climate-option-desc">Cansaço coletivo, risadas incômodas ou tensão silenciosa.</span>
+                </span>
+                <span class="badge badge-ochre">Alerta</span>
+              </button>
+              <button type="button" class="climate-option" data-level="2" data-tone="red" onclick="selectClimateLevel(2)" role="radio" aria-checked="false">
+                <span>
+                  <span class="climate-option-title">2 • Clima Tenso (Afastamento)</span>
+                  <span class="climate-option-desc">Provocações repetidas, rótulos ou isolamento de colegas.</span>
+                </span>
+                <span class="badge badge-red">Vermelho</span>
+              </button>
+              <button type="button" class="climate-option" data-level="1" data-tone="red" onclick="selectClimateLevel(1)" role="radio" aria-checked="false">
+                <span>
+                  <span class="climate-option-title">1 • Clima Crítico (Intervenção)</span>
+                  <span class="climate-option-desc">Sofrimento explícito, hostilidade ou violação da Linha Vermelha.</span>
+                </span>
+                <span class="badge badge-red">Crítico</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">2. Mapeamento anônimo das emoções da turma (quantos estudantes sentem hoje)</label>
+            <div class="emotion-tally-grid" id="emotion-tally-grid"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="thermo-month-select">Mês do registro</label>
+              <select id="thermo-month-select"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="thermo-note-input">Observação da roda ou checagem (opcional)</label>
+              <input type="text" id="thermo-note-input" placeholder="Ex.: Checagem quinzenal após trabalho em equipe">
+            </div>
+          </div>
+
+          <div class="cipa-actions">
+            <button type="button" class="btn btn-primary" onclick="saveThermometerEntry()">
+              <i data-lucide="thermometer" width="18" height="18" aria-hidden="true"></i>
+              Registrar no Termômetro
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="resetCurrentEmotionTally()">Limpar Contagem de Emoções</button>
+          </div>
+          <div id="thermo-feedback" class="status-banner" hidden aria-live="polite"></div>
+        </article>
+
+        <!-- Derived Viz + History -->
+        <article class="card">
+          <div>
+            <span class="mono-label">Sistematização Coletiva • Frequência Emocional</span>
+            <h3 style="margin-top: var(--space-xs);">Mapa de Sentimentos e Histórico</h3>
+          </div>
+
+          <div class="chart-box" id="emotion-chart-box">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div>
+            <div class="cipa-header" style="margin-bottom: var(--space-xs);">
+              <span class="mono-label">Registros do Termômetro (<span id="thermo-log-count">0</span>)</span>
+              <span class="mono-label" id="thermo-filter-hint">Exibindo: Todos os meses</span>
+            </div>
+            <div class="log-list" id="thermo-log-list"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMBINADOS ÉTICOS — LINHA VERMELHA & LINHA VERDE -->
+    <section class="section-block" aria-labelledby="heading-linhas">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">Mural dos Limites e Acordos • Pacto Permanente da Turma</span>
+          <h2 id="heading-linhas">Combinados Éticos: Linha Vermelha &amp; Linha Verde</h2>
+        </div>
+        <span class="mono-label">“Até que ponto uma ‘brincadeira’ deixa de ser engraçada e passa a ferir o colega?”</span>
+      </div>
+
+      <div class="two-col-balanced">
+        <!-- Linha Vermelha -->
+        <article class="line-card is-red">
+          <div class="cipa-header">
+            <div>
+              <span class="badge badge-red">Linha Vermelha</span>
+              <h3 style="margin-top: var(--space-xs);">Atitudes que NÃO toleramos na sala</h3>
+            </div>
+          </div>
+          <p class="cipa-sub">
+            Falas e comportamentos que geram intimidação, ansiedade, retração social e violência psicológica.
+          </p>
+
+          <ul class="agreement-list" id="red-line-list"></ul>
+
+          <div class="field-group">
+            <label class="field-label" for="new-red-input">Adicionar novo limite à Linha Vermelha</label>
+            <div class="field-row">
+              <input type="text" id="new-red-input" placeholder="Ex.: Expor erros ou apelidos do colega em redes sociais">
+              <button type="button" class="btn btn-danger" onclick="addAgreement('red')">Adicionar Limite</button>
+            </div>
+          </div>
+          <div id="red-feedback" class="status-banner is-error" hidden aria-live="polite"></div>
+        </article>
+
+        <!-- Linha Verde -->
+        <article class="line-card is-green">
+          <div class="cipa-header">
+            <div>
+              <span class="badge badge-green">Linha Verde</span>
+              <h3 style="margin-top: var(--space-xs);">Compromissos de apoio interpessoal</h3>
+            </div>
+          </div>
+          <p class="cipa-sub">
+            Falas e atitudes que aproximam, validam sentimentos e constroem segurança emocional. Registre cada vez que a turma praticar!
+          </p>
+
+          <ul class="agreement-list" id="green-line-list"></ul>
+
+          <div class="field-group">
+            <label class="field-label" for="new-green-input">Adicionar novo compromisso à Linha Verde</label>
+            <div class="field-row">
+              <input type="text" id="new-green-input" placeholder="Ex.: Perguntar como o colega está após um momento difícil">
+              <button type="button" class="btn btn-primary" onclick="addAgreement('green')">Adicionar Compromisso</button>
+            </div>
+          </div>
+          <div id="green-feedback" class="status-banner" hidden aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MEDIAÇÃO CONTÍNUA DE CONFLITOS (4 ETAPAS + MENSAGEM-EU) -->
+    <section class="section-block" aria-labelledby="heading-mediacao">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">Mediação Dialógica e Não Punitiva</span>
+          <h2 id="heading-mediacao">Protocolo de Mediação Contínua e “Mensagem-Eu”</h2>
+        </div>
+        <span class="mono-label">Transformar o silêncio em diálogo</span>
+      </div>
+
+      <!-- 4 Methodological Steps -->
+      <div class="steps-strip">
+        <div class="step-card">
+          <span class="step-num">Etapa 01 • Identificar</span>
+          <h3>Perceber sinais precoces</h3>
+          <p class="cipa-sub">Observar provocações disfarçadas de piada, silêncios prolongados, interrupções e exclusão antes que o conflito escale.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Etapa 02 • Nomear</span>
+          <h3>Falar sem expor ou acusar</h3>
+          <p class="cipa-sub">Abordar a situação coletivamente sem apontar culpados, usando a estrutura da Mensagem-Eu para expressar impacto e limites.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Etapa 03 • Abrir Diálogo</span>
+          <h3>Responsabilidade da plateia</h3>
+          <p class="cipa-sub">Reafirmar que rir ou silenciar valida a agressão; praticar escuta ativa e reenquadramento narrativo assertivo.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Etapa 04 • Construir Respostas</span>
+          <h3>Pactuar e acompanhar</h3>
+          <p class="cipa-sub">Registrar acordos no mural, realizar checagens quinzenais e oferecer acolhimento focalizado a quem sofreu retração.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Mensagem-Eu Builder + Mediation Log -->
+      <div class="two-col-asymmetric">
+        <article class="card is-interactive">
+          <div>
+            <span class="mono-label">Ferramenta de Mediação em Sala</span>
+            <h3 style="margin-top: var(--space-xs);">Construtor de “Mensagem-Eu”</h3>
+          </div>
+          <p class="cipa-sub">
+            Substitua acusações que colocam pessoas na defensiva por uma fala clara, respeitosa e firme. Escolha um cenário ou escreva o seu:
+          </p>
+
+          <div class="preset-row" aria-label="Cenários rápidos de mediação">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadIMessagePreset(0)">Cenário: Piada “de brincadeira”</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadIMessagePreset(1)">Cenário: Exclusão no grupo</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadIMessagePreset(2)">Cenário: Riso da plateia / “mimimi”</button>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="imsg-when">Quando ocorre… (fato observado)</label>
+              <input type="text" id="imsg-when" oninput="updateIMessagePreview()" placeholder="Ex.: comentários sobre a limitação de um colega">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="imsg-feel">Eu me sinto…</label>
+              <input type="text" id="imsg-feel" oninput="updateIMessagePreview()" placeholder="Ex.: desconfortável e preocupado(a)">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="imsg-need">Porque necessito…</label>
+              <input type="text" id="imsg-need" oninput="updateIMessagePreview()" placeholder="Ex.: que nossa sala seja um espaço seguro para todos">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="imsg-wish">E gostaria que…</label>
+              <input type="text" id="imsg-wish" oninput="updateIMessagePreview()" placeholder="Ex.: respeitássemos o combinado da Linha Verde">
+            </div>
+          </div>
+
+          <div class="i-message-preview" id="imsg-preview" aria-live="polite">
+            “Quando ocorre …, eu me sinto …, porque necessito … e gostaria que …”
+          </div>
+
+          <div class="cipa-actions">
+            <button type="button" class="btn btn-primary" onclick="saveMediationRecord()">Salvar no Registro de Mediações</button>
+            <button type="button" class="btn btn-secondary" onclick="copyIMessage()">Copiar Frase</button>
+          </div>
+          <div id="imsg-feedback" class="status-banner" hidden aria-live="polite"></div>
+        </article>
+
+        <!-- Mediation & Incident History -->
+        <article class="card">
+          <div>
+            <span class="mono-label">Acompanhamento Contínuo &amp; Checagens Quinzenais</span>
+            <h3 style="margin-top: var(--space-xs);">Diário de Mediações e Incidentes (<span id="mediation-count">0</span>)</h3>
+          </div>
+          <div class="log-list" id="mediation-log-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="mural-footer">
+      <strong>Fontes e Referências Pedagógicas</strong>
+      <p>
+        Elaborado a partir das práticas “Saúde Mental &amp; Convivência Escolar: Construindo Ambientes de Respeito” e do Portfólio do Grupo de Estudos em Saúde Mental (Prof.ª Micaelli Teodoro Ferreira, Turmas de 9º Ano, Colégio Estadual Pioneiros — SEED-PR, Ciclos 1 e 2), em diálogo com os protocolos da caixa de ferramentas “Prevenção e Transformação do Discurso de Ódio, Bullying e Cyberbullying”.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const MONTHS = [
+      { id: `FEV`, label: `Fev`, full: `Fevereiro` },
+      { id: `MAR`, label: `Mar`, full: `Março` },
+      { id: `ABR`, label: `Abr`, full: `Abril` },
+      { id: `MAI`, label: `Mai`, full: `Maio` },
+      { id: `JUN`, label: `Jun`, full: `Junho` },
+      { id: `JUL`, label: `Jul`, full: `Julho` },
+      { id: `AGO`, label: `Ago`, full: `Agosto` },
+      { id: `SET`, label: `Set`, full: `Setembro` },
+      { id: `OUT`, label: `Out`, full: `Outubro` },
+      { id: `NOV`, label: `Nov`, full: `Novembro` },
+      { id: `DEZ`, label: `Dez`, full: `Dezembro` }
+    ];
+
+    const CLIMATE_LEVELS = {
+      5: { label: `5 • Clima Acolhedor`, short: `Acolhedor`, tone: `green`, y: 30, height: 144, color: `var(--primary)` },
+      4: { label: `4 • Clima Tranquilo`, short: `Tranquilo`, tone: `green`, y: 62, height: 112, color: `var(--primary)` },
+      3: { label: `3 • Clima em Alerta`, short: `Em Alerta`, tone: `ochre`, y: 94, height: 80, color: `var(--tertiary)` },
+      2: { label: `2 • Clima Tenso`, short: `Tenso`, tone: `red`, y: 126, height: 48, color: `var(--error)` },
+      1: { label: `1 • Clima Crítico`, short: `Crítico`, tone: `red`, y: 158, height: 16, color: `var(--error)` }
+    };
+
+    const EMOTIONS = [
+      { id: `acolhido`, label: `Acolhido(a)`, tone: `green` },
+      { id: `tranquilo`, label: `Tranquilo(a)`, tone: `green` },
+      { id: `animado`, label: `Animado(a)`, tone: `green` },
+      { id: `cansado`, label: `Cansado(a)`, tone: `ochre` },
+      { id: `ansioso`, label: `Ansioso(a)`, tone: `ochre` },
+      { id: `sobrecarregado`, label: `Sobrecarregado(a)`, tone: `ochre` },
+      { id: `chateado`, label: `Chateado(a)`, tone: `red` },
+      { id: `isolado`, label: `Isolado(a)`, tone: `red` }
+    ];
+
+    const DEFAULT_RED_AGREEMENTS = [
+      { id: `red-1`, text: `Rótulos e capacitismo: usar limitações ou características do colega em piadas e ofensas.`, isBase: true, focused: false },
+      { id: `red-2`, text: `Exclusão deliberada: deixar colegas isolados em trabalhos em grupo ou momentos sociais.`, isBase: true, focused: false },
+      { id: `red-3`, text: `Cumplicidade da plateia: rir ou se calar diante de piadas preconceituosas, validando a agressão.`, isBase: true, focused: false },
+      { id: `red-4`, text: `Invalidar a dor do outro dizendo que “é só brincadeira” ou “é mimimi”.`, isBase: true, focused: false }
+    ];
+
+    const DEFAULT_GREEN_AGREEMENTS = [
+      { id: `green-1`, text: `Validar o colega: “Entendo como isso te chateou. Estou aqui se precisar.”`, isBase: true, count: 0 },
+      { id: `green-2`, text: `Interromper a piada: “Isso não é engraçado, respeite o colega.”`, isBase: true, count: 0 },
+      { id: `green-3`, text: `Incluir ativamente: convidar quem está só para o grupo e respeitar diferentes ritmos.`, isBase: true, count: 0 },
+      { id: `green-4`, text: `Escuta ativa: ouvir com atenção genuína e construir respostas sem exposição punitiva.`, isBase: true, count: 0 }
+    ];
+
+    const IMESSAGE_PRESETS = [
+      {
+        when: `uma provocação sobre alguém é tratada como “só uma brincadeira”`,
+        feel: `incomodado(a) e alerta`,
+        need: `de respeito à dignidade de cada estudante na sala`,
+        wish: `interrompêssemos esse tipo de piada e cuidássemos de quem foi atingido`
+      },
+      {
+        when: `alguém fica sozinho na hora de formar grupos para atividade`,
+        feel: `preocupado(a) com o clima da nossa turma`,
+        need: `de pertencimento e segurança emocional para todos`,
+        wish: `convidássemos ativamente quem está isolado para trabalhar junto`
+      },
+      {
+        when: `a dor de um colega é desqualificada como “mimimi” ou vira motivo de riso`,
+        feel: `triste e sem confiança para dialogar`,
+        need: `de escuta ativa e validação interpessoal`,
+        wish: `ouvíssemos o que o outro sentiu sem ridicularizar`
+      }
+    ];
+
+    function createDefaultState() {
+      return {
+        selectedMonth: `ALL`,
+        activeEntryMonth: `DEZ`,
+        cipa: {
+          currentDays: 0,
+          recordDays: 0,
+          lastUpdated: ``,
+          incidentsCount: 0
+        },
+        thermoLogs: [],
+        redAgreements: DEFAULT_RED_AGREEMENTS.map(function (item) { return Object.assign({}, item); }),
+        greenAgreements: DEFAULT_GREEN_AGREEMENTS.map(function (item) { return Object.assign({}, item); }),
+        mediations: []
+      };
+    }
+
+    let appState = createDefaultState();
+    let selectedClimateLevel = 5;
+    let draftEmotions = {};
+
+    function initDraftEmotions() {
+      EMOTIONS.forEach(function (em) {
+        draftEmotions[em.id] = 0;
+      });
+    }
+
+    function formatNowPt() {
+      const now = new Date();
+      return now.toLocaleDateString(`pt-BR`, { day: `2-digit`, month: `2-digit`, year: `numeric` });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function showBanner(id, message, isError) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.toggle(`is-error`, Boolean(isError));
+      el.hidden = false;
+      setTimeout(function () {
+        if (el) el.hidden = true;
+      }, 4500);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silently ignore if running outside host container
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            const def = createDefaultState();
+            appState = Object.assign({}, def, saved);
+            appState.cipa = Object.assign({}, def.cipa, saved.cipa || {});
+            if (!Array.isArray(appState.thermoLogs)) appState.thermoLogs = [];
+            if (!Array.isArray(appState.redAgreements) || appState.redAgreements.length === 0) {
+              appState.redAgreements = def.redAgreements;
+            }
+            if (!Array.isArray(appState.greenAgreements) || appState.greenAgreements.length === 0) {
+              appState.greenAgreements = def.greenAgreements;
+            }
+            if (!Array.isArray(appState.mediations)) appState.mediations = [];
+          }
+        }
+      } catch (err) {
+        appState = createDefaultState();
+      }
+    }
+
+    function renderMonthStrip() {
+      const container = document.getElementById(`season-cells`);
+      const selectEl = document.getElementById(`thermo-month-select`);
+      const badgeEl = document.getElementById(`active-period-badge`);
+      const summaryEl = document.getElementById(`month-summary-label`);
+      if (!container) return;
+
+      const monthCounts = {};
+      appState.thermoLogs.forEach(function (log) {
+        monthCounts[log.month] = (monthCounts[log.month] || 0) + 1;
+      });
+
+      let html = `<button type="button" class="season-cell ${appState.selectedMonth === `ALL` ? `is-active` : ``}" onclick="selectMonthFilter('ALL')">TODOS</button>`;
+      MONTHS.forEach(function (m) {
+        const hasData = (monthCounts[m.id] || 0) > 0;
+        const isActive = appState.selectedMonth === m.id;
+        html += `<button type="button" class="season-cell ${hasData ? `has-data` : ``} ${isActive ? `is-active` : ``}" onclick="selectMonthFilter('${m.id}')" title="${m.full}">${m.id}</button>`;
+      });
+      container.innerHTML = html;
+
+      if (selectEl) {
+        const currentVal = selectEl.value || appState.activeEntryMonth || `DEZ`;
+        selectEl.innerHTML = MONTHS.map(function (m) {
+          return `<option value="${m.id}" ${m.id === currentVal ? `selected` : ``}>${m.full} (${m.id})</option>`;
+        }).join(``);
+      }
+
+      if (badgeEl) {
+        if (appState.selectedMonth === `ALL`) {
+          badgeEl.textContent = `Ano Letivo: Visão Completa`;
+        } else {
+          const found = MONTHS.find(function (m) { return m.id === appState.selectedMonth; });
+          badgeEl.textContent = `Filtro: ${found ? found.full : appState.selectedMonth}`;
+        }
+      }
+
+      if (summaryEl) {
+        const total = appState.thermoLogs.length;
+        summaryEl.textContent = `${total} ${total === 1 ? `medição registrada` : `medições registradas`}`;
+      }
+    }
+
+    function selectMonthFilter(monthId) {
+      appState.selectedMonth = monthId;
+      if (monthId !== `ALL`) {
+        appState.activeEntryMonth = monthId;
+        const selectEl = document.getElementById(`thermo-month-select`);
+        if (selectEl) selectEl.value = monthId;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function renderCipaPanel() {
+      const currentEl = document.getElementById(`days-current`);
+      const unitEl = document.getElementById(`days-unit`);
+      const recordEl = document.getElementById(`days-record`);
+      const lastEl = document.getElementById(`cipa-last-update`);
+      const incidentsEl = document.getElementById(`incidents-total`);
+      const badgeEl = document.getElementById(`cipa-number-badge`);
+      const statusBadge = document.getElementById(`cipa-status-badge`);
+      const milestoneLabel = document.getElementById(`milestone-label`);
+      const milestonePct = document.getElementById(`milestone-pct`);
+      const milestoneFill = document.getElementById(`milestone-fill`);
+      const milestoneBar = document.getElementById(`milestone-progressbar`);
+      const manualInput = document.getElementById(`manual-days-input`);
+
+      const c = appState.cipa;
+      if (currentEl) currentEl.textContent = String(c.currentDays);
+      if (unitEl) unitEl.textContent = c.currentDays === 1 ? `dia` : `dias`;
+      if (recordEl) recordEl.textContent = String(c.recordDays);
+      if (lastEl) lastEl.textContent = c.lastUpdated || `Ainda não iniciado`;
+      if (incidentsEl) incidentsEl.textContent = String(c.incidentsCount);
+      if (manualInput) manualInput.value = String(c.currentDays);
+
+      if (badgeEl) {
+        badgeEl.classList.toggle(`is-zero`, c.currentDays === 0);
+      }
+
+      if (statusBadge) {
+        statusBadge.className = `badge`;
+        if (c.currentDays === 0 && !c.lastUpdated) {
+          statusBadge.classList.add(`badge-ochre`);
+          statusBadge.textContent = `Aguardando início`;
+        } else if (c.currentDays === 0) {
+          statusBadge.classList.add(`badge-red`);
+          statusBadge.textContent = `Alerta pós-incidente`;
+        } else if (c.currentDays >= 15) {
+          statusBadge.classList.add(`badge-green`);
+          statusBadge.textContent = `Meta quinzenal atingida`;
+        } else {
+          statusBadge.classList.add(`badge-green`);
+          statusBadge.textContent = `Ambiente protegido`;
+        }
+      }
+
+      // Compute next milestone (7 -> 15 -> 30 -> 60 -> 100 -> 200)
+      const milestones = [7, 15, 30, 60, 100, 200];
+      let nextTarget = milestones.find(function (m) { return c.currentDays < m; }) || 200;
+      const pct = Math.min(100, Math.round((c.currentDays / nextTarget) * 100));
+      if (milestoneLabel) milestoneLabel.textContent = `Próxima meta: ${nextTarget} dias de respeito`;
+      if (milestonePct) milestonePct.textContent = `${pct}%`;
+      if (milestoneFill) milestoneFill.style.width = `${pct}%`;
+      if (milestoneBar) milestoneBar.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function incrementSafeDay() {
+      appState.cipa.currentDays += 1;
+      let brokeRecord = false;
+      if (appState.cipa.currentDays > appState.cipa.recordDays) {
+        appState.cipa.recordDays = appState.cipa.currentDays;
+        brokeRecord = true;
+      }
+      appState.cipa.lastUpdated = formatNowPt();
+      renderCipaPanel();
+      persistState();
+      if (brokeRecord && appState.cipa.currentDays > 1) {
+        showBanner(`cipa-feedback`, `Novo recorde da turma: ${appState.cipa.recordDays} dias sem acidentes de convivência!`, false);
+      } else {
+        showBanner(`cipa-feedback`, `Contagem atualizada para ${appState.cipa.currentDays} ${appState.cipa.currentDays === 1 ? `dia` : `dias`}.`, false);
+      }
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.hidden = !el.hidden;
+    }
+
+    function applyManualDays() {
+      const input = document.getElementById(`manual-days-input`);
+      if (!input) return;
+      const parsed = parseInt(input.value, 10);
+      if (isNaN(parsed) || parsed < 0 || parsed > 365) {
+        showBanner(`cipa-feedback`, `Informe um número válido entre 0 e 365 dias.`, true);
+        return;
+      }
+      appState.cipa.currentDays = parsed;
+      if (parsed > appState.cipa.recordDays) {
+        appState.cipa.recordDays = parsed;
+      }
+      appState.cipa.lastUpdated = formatNowPt();
+      toggleDrawer(`adjust-days-drawer`);
+      renderCipaPanel();
+      persistState();
+      showBanner(`cipa-feedback`, `Contagem ajustada manualmente para ${parsed} ${parsed === 1 ? `dia` : `dias`}.`, false);
+    }
+
+    function submitIncident() {
+      const typeEl = document.getElementById(`incident-type`);
+      const repairEl = document.getElementById(`incident-repair`);
+      const noteEl = document.getElementById(`incident-note`);
+      const type = typeEl ? typeEl.value : `Conflito de convivência`;
+      const repair = repairEl ? repairEl.value : `Escuta ativa`;
+      const note = noteEl ? noteEl.value.trim() : ``;
+
+      const prevStreak = appState.cipa.currentDays;
+      appState.cipa.currentDays = 0;
+      appState.cipa.incidentsCount += 1;
+      appState.cipa.lastUpdated = formatNowPt();
+
+      appState.mediations.unshift({
+        id: `med-${Date.now()}`,
+        kind: `Acidente de Convivência`,
+        date: formatNowPt(),
+        month: appState.selectedMonth === `ALL` ? appState.activeEntryMonth : appState.selectedMonth,
+        title: type,
+        detail: note || `Sequência anterior de ${prevStreak} dias encerrada. Ação pactuada: ${repair}.`,
+        repair: repair,
+        resolved: false
+      });
+
+      if (noteEl) noteEl.value = ``;
+      toggleDrawer(`incident-drawer`);
+      renderAll();
+      persistState();
+      showBanner(`cipa-feedback`, `Incidente registrado no diário de mediações. Contador reiniciado; o recorde de ${appState.cipa.recordDays} dias foi mantido.`, true);
+    }
+
+    function selectClimateLevel(level) {
+      selectedClimateLevel = level;
+      const buttons = document.querySelectorAll(`#climate-selector .climate-option`);
+      buttons.forEach(function (btn) {
+        const isMatch = parseInt(btn.getAttribute(`data-level`), 10) === level;
+        btn.classList.toggle(`is-selected`, isMatch);
+        btn.setAttribute(`aria-checked`, isMatch ? `true` : `false`);
+      });
+    }
+
+    function renderEmotionTallyInputs() {
+      const grid = document.getElementById(`emotion-tally-grid`);
+      if (!grid) return;
+      grid.innerHTML = EMOTIONS.map(function (em) {
+        const val = draftEmotions[em.id] || 0;
+        return `
+          <div class="emotion-chip-control ${val > 0 ? `has-votes` : ``}">
+            <span class="emotion-name">${em.label}</span>
+            <span class="tally-btns">
+              <button type="button" class="tally-btn" onclick="adjustEmotion('${em.id}', -1)" aria-label="Diminuir ${em.label}">−</button>
+              <span class="tally-count">${val}</span>
+              <button type="button" class="tally-btn" onclick="adjustEmotion('${em.id}', 1)" aria-label="Aumentar ${em.label}">+</button>
+            </span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function adjustEmotion(emotionId, delta) {
+      const current = draftEmotions[emotionId] || 0;
+      const next = Math.max(0, Math.min(60, current + delta));
+      draftEmotions[emotionId] = next;
+      renderEmotionTallyInputs();
+    }
+
+    function resetCurrentEmotionTally() {
+      initDraftEmotions();
+      renderEmotionTallyInputs();
+    }
+
+    function saveThermometerEntry() {
+      const monthEl = document.getElementById(`thermo-month-select`);
+      const noteEl = document.getElementById(`thermo-note-input`);
+      const month = monthEl ? monthEl.value : `DEZ`;
+      const note = noteEl ? noteEl.value.trim() : ``;
+
+      const emotionsSnapshot = {};
+      let totalEmotionVotes = 0;
+      EMOTIONS.forEach(function (em) {
+        const count = draftEmotions[em.id] || 0;
+        if (count > 0) {
+          emotionsSnapshot[em.id] = count;
+          totalEmotionVotes += count;
+        }
+      });
+
+      appState.thermoLogs.unshift({
+        id: `thm-${Date.now()}`,
+        date: formatNowPt(),
+        month: month,
+        level: selectedClimateLevel,
+        note: note,
+        emotions: emotionsSnapshot
+      });
+
+      appState.activeEntryMonth = month;
+      if (noteEl) noteEl.value = ``;
+      initDraftEmotions();
+      renderAll();
+      persistState();
+      showBanner(
+        `thermo-feedback`,
+        `Clima registrado (${CLIMATE_LEVELS[selectedClimateLevel].short})${totalEmotionVotes > 0 ? ` com ${totalEmotionVotes} votos emocionais` : ``}.`,
+        false
+      );
+    }
+
+    function deleteThermometerEntry(id) {
+      appState.thermoLogs = appState.thermoLogs.filter(function (entry) { return entry.id !== id; });
+      renderAll();
+      persistState();
+    }
+
+    function getFilteredThermoLogs() {
+      if (appState.selectedMonth === `ALL`) return appState.thermoLogs;
+      return appState.thermoLogs.filter(function (log) { return log.month === appState.selectedMonth; });
+    }
+
+    function renderThermometerViews() {
+      const filtered = getFilteredThermoLogs();
+      const latestLabel = document.getElementById(`thermo-latest-label`);
+      const latestNote = document.getElementById(`thermo-latest-note`);
+      const avgEl = document.getElementById(`thermo-avg-score`);
+      const topEmotionsEl = document.getElementById(`thermo-top-emotions`);
+      const mercuryBar = document.getElementById(`thermo-mercury-bar`);
+      const mercuryBulb = document.getElementById(`thermo-mercury-bulb`);
+      const chartBox = document.getElementById(`emotion-chart-box`);
+      const listEl = document.getElementById(`thermo-log-list`);
+      const countEl = document.getElementById(`thermo-log-count`);
+      const hintEl = document.getElementById(`thermo-filter-hint`);
+
+      if (countEl) countEl.textContent = String(filtered.length);
+      if (hintEl) {
+        const foundMonth = MONTHS.find(function (m) { return m.id === appState.selectedMonth; });
+        hintEl.textContent = appState.selectedMonth === `ALL` ? `Exibindo: Todos os meses` : `Exibindo: ${foundMonth ? foundMonth.full : appState.selectedMonth}`;
+      }
+
+      if (filtered.length === 0) {
+        if (latestLabel) latestLabel.textContent = `Sem medições ainda`;
+        if (latestNote) latestNote.textContent = `Use o formulário abaixo para registrar o clima da sala.`;
+        if (avgEl) avgEl.textContent = `—`;
+        if (topEmotionsEl) topEmotionsEl.textContent = `Nenhum voto emocional registrado.`;
+        if (mercuryBar) {
+          mercuryBar.setAttribute(`y`, `158`);
+          mercuryBar.setAttribute(`height`, `16`);
+          mercuryBar.setAttribute(`fill`, `var(--data-context)`);
+        }
+        if (mercuryBulb) mercuryBulb.setAttribute(`fill`, `var(--data-context)`);
+      } else {
+        const latest = filtered[0];
+        const meta = CLIMATE_LEVELS[latest.level] || CLIMATE_LEVELS[4];
+        if (latestLabel) latestLabel.textContent = `${meta.label} (${latest.date})`;
+        if (latestNote) latestNote.textContent = latest.note || `Registro realizado em ${latest.month}.`;
+
+        const sum = filtered.reduce(function (acc, item) { return acc + item.level; }, 0);
+        const avg = (sum / filtered.length).toFixed(1);
+        if (avgEl) avgEl.textContent = `${avg} / 5,0`;
+
+        if (mercuryBar) {
+          mercuryBar.setAttribute(`y`, String(meta.y));
+          mercuryBar.setAttribute(`height`, String(meta.height));
+          mercuryBar.setAttribute(`fill`, meta.color);
+        }
+        if (mercuryBulb) mercuryBulb.setAttribute(`fill`, meta.color);
+      }
+
+      // Aggregate emotions across filtered logs
+      const emotionTotals = {};
+      let maxVotes = 0;
+      let totalVotesAll = 0;
+      filtered.forEach(function (log) {
+        if (!log.emotions) return;
+        Object.keys(log.emotions).forEach(function (key) {
+          const v = log.emotions[key] || 0;
+          emotionTotals[key] = (emotionTotals[key] || 0) + v;
+          totalVotesAll += v;
+          if (emotionTotals[key] > maxVotes) maxVotes = emotionTotals[key];
+        });
+      });
+
+      const ranked = EMOTIONS
+        .map(function (em) { return { id: em.id, label: em.label, tone: em.tone, votes: emotionTotals[em.id] || 0 }; })
+        .filter(function (em) { return em.votes > 0; })
+        .sort(function (a, b) { return b.votes - a.votes; });
+
+      if (topEmotionsEl) {
+        if (ranked.length === 0) {
+          topEmotionsEl.textContent = `Nenhum voto emocional neste período.`;
+        } else {
+          topEmotionsEl.textContent = ranked.slice(0, 3).map(function (r) {
+            return `${r.label} (${r.votes})`;
+          }).join(` • `);
+        }
+      }
+
+      if (chartBox) {
+        if (ranked.length === 0) {
+          chartBox.innerHTML = `
+            <div class="empty-state" style="border: 0; padding: var(--space-sm);">
+              <strong>Frequência dos Sentimentos da Turma</strong>
+              <span>Quando a turma registrar votos emocionais no Termômetro, o gráfico de barras aparecerá aqui para evidenciar que sentimentos de cansaço ou ansiedade são compartilhados.</span>
+            </div>
+          `;
+        } else {
+          chartBox.innerHTML = `<div class="mono-label" style="margin-bottom: var(--space-sm);">Frequência compartilhada (${totalVotesAll} registros)</div>` +
+            ranked.map(function (item) {
+              const widthPct = maxVotes > 0 ? Math.round((item.votes / maxVotes) * 100) : 0;
+              const toneClass = item.tone === `ochre` ? `tone-ochre` : (item.tone === `red` ? `tone-red` : ``);
+              return `
+                <div class="bar-row">
+                  <span class="emotion-name">${item.label}</span>
+                  <div class="bar-track"><div class="bar-fill ${toneClass}" style="width: ${widthPct}%;"></div></div>
+                  <span class="mono-label" style="text-align: right;">${item.votes}</span>
+                </div>
+              `;
+            }).join(``);
+        }
+      }
+
+      if (listEl) {
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <strong>Nenhuma medição neste período</strong>
+              <span>Selecione o clima da sala à esquerda e clique em “Registrar no Termômetro” para iniciar o histórico do ano letivo.</span>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = filtered.map(function (log) {
+            const meta = CLIMATE_LEVELS[log.level] || CLIMATE_LEVELS[4];
+            const badgeClass = meta.tone === `green` ? `badge-green` : (meta.tone === `ochre` ? `badge-ochre` : `badge-red`);
+            const emoList = log.emotions ? Object.keys(log.emotions).map(function (k) {
+              const found = EMOTIONS.find(function (e) { return e.id === k; });
+              return `${found ? found.label : k}: ${log.emotions[k]}`;
+            }).join(` • `) : ``;
+            return `
+              <div class="log-item">
+                <div class="log-item-head">
+                  <span class="badge ${badgeClass}">${meta.short} (${log.level}/5)</span>
+                  <span class="mono-label">${escapeHtml(log.month)} • ${escapeHtml(log.date)}</span>
+                </div>
+                ${log.note ? `<div>${escapeHtml(log.note)}</div>` : ``}
+                ${emoList ? `<div class="cipa-sub">${escapeHtml(emoList)}</div>` : ``}
+                <div style="display: flex; justify-content: flex-end;">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="deleteThermometerEntry('${log.id}')">Remover</button>
+                </div>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+    }
+
+    function renderAgreements() {
+      const redList = document.getElementById(`red-line-list`);
+      const greenList = document.getElementById(`green-line-list`);
+
+      if (redList) {
+        redList.innerHTML = appState.redAgreements.map(function (item) {
+          return `
+            <li class="agreement-item ${item.focused ? `is-focused` : ``}">
+              <div class="agreement-content">
+                <span>${escapeHtml(item.text)}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+                  <span class="badge ${item.focused ? `badge-ochre` : ``}">${item.focused ? `Em foco na semana` : (item.isBase ? `Pacto base` : `Acordo da turma`)}</span>
+                </div>
+              </div>
+              <div class="agreement-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFocusRed('${item.id}')" title="Destacar limite na semana">
+                  ${item.focused ? `Desmarcar` : `Focar`}
+                </button>
+                ${!item.isBase ? `<button type="button" class="btn btn-ghost btn-sm" onclick="removeAgreement('red', '${item.id}')" aria-label="Remover limite">×</button>` : ``}
+              </div>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      if (greenList) {
+        greenList.innerHTML = appState.greenAgreements.map(function (item) {
+          const count = item.count || 0;
+          return `
+            <li class="agreement-item">
+              <div class="agreement-content">
+                <span>${escapeHtml(item.text)}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+                  <span class="badge badge-green">Praticado: ${count}×</span>
+                  <span class="badge">${item.isBase ? `Pacto base` : `Acordo da turma`}</span>
+                </div>
+              </div>
+              <div class="agreement-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="incrementGreenPractice('${item.id}')">+1 Praticado</button>
+                ${!item.isBase ? `<button type="button" class="btn btn-ghost btn-sm" onclick="removeAgreement('green', '${item.id}')" aria-label="Remover compromisso">×</button>` : ``}
+              </div>
+            </li>
+          `;
+        }).join(``);
+      }
+    }
+
+    function addAgreement(side) {
+      const inputId = side === `red` ? `new-red-input` : `new-green-input`;
+      const feedbackId = side === `red` ? `red-feedback` : `green-feedback`;
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const text = input.value.trim();
+      if (text.length < 6) {
+        showBanner(feedbackId, `Escreva um combinado com pelo menos 6 caracteres para que fique claro para toda a turma.`, true);
+        return;
+      }
+
+      if (side === `red`) {
+        appState.redAgreements.push({ id: `red-${Date.now()}`, text: text, isBase: false, focused: false });
+        showBanner(feedbackId, `Novo limite adicionado à Linha Vermelha.`, false);
+      } else {
+        appState.greenAgreements.push({ id: `green-${Date.now()}`, text: text, isBase: false, count: 0 });
+        showBanner(feedbackId, `Novo compromisso adicionado à Linha Verde.`, false);
+      }
+      input.value = ``;
+      renderAgreements();
+      persistState();
+    }
+
+    function removeAgreement(side, id) {
+      if (side === `red`) {
+        appState.redAgreements = appState.redAgreements.filter(function (item) { return item.id !== id; });
+      } else {
+        appState.greenAgreements = appState.greenAgreements.filter(function (item) { return item.id !== id; });
+      }
+      renderAgreements();
+      persistState();
+    }
+
+    function toggleFocusRed(id) {
+      appState.redAgreements.forEach(function (item) {
+        if (item.id === id) item.focused = !item.focused;
+      });
+      renderAgreements();
+      persistState();
+    }
+
+    function incrementGreenPractice(id) {
+      appState.greenAgreements.forEach(function (item) {
+        if (item.id === id) item.count = (item.count || 0) + 1;
+      });
+      renderAgreements();
+      persistState();
+    }
+
+    function loadIMessagePreset(idx) {
+      const preset = IMESSAGE_PRESETS[idx];
+      if (!preset) return;
+      const w = document.getElementById(`imsg-when`);
+      const f = document.getElementById(`imsg-feel`);
+      const n = document.getElementById(`imsg-need`);
+      const wi = document.getElementById(`imsg-wish`);
+      if (w) w.value = preset.when;
+      if (f) f.value = preset.feel;
+      if (n) n.value = preset.need;
+      if (wi) wi.value = preset.wish;
+      updateIMessagePreview();
+    }
+
+    function getComposedIMessage() {
+      const w = (document.getElementById(`imsg-when`) || {}).value || ``;
+      const f = (document.getElementById(`imsg-feel`) || {}).value || ``;
+      const n = (document.getElementById(`imsg-need`) || {}).value || ``;
+      const wi = (document.getElementById(`imsg-wish`) || {}).value || ``;
+      return `“Quando ocorre ${w.trim() || `…`}, eu me sinto ${f.trim() || `…`}, porque necessito ${n.trim() || `…`} e gostaria que ${wi.trim() || `…`}.”`;
+    }
+
+    function updateIMessagePreview() {
+      const preview = document.getElementById(`imsg-preview`);
+      if (preview) preview.textContent = getComposedIMessage();
+    }
+
+    function saveMediationRecord() {
+      const w = ((document.getElementById(`imsg-when`) || {}).value || ``).trim();
+      const f = ((document.getElementById(`imsg-feel`) || {}).value || ``).trim();
+      if (!w || !f) {
+        showBanner(`imsg-feedback`, `Preencha pelo menos “Quando ocorre…” e “Eu me sinto…” antes de salvar.`, true);
+        return;
+      }
+      const phrase = getComposedIMessage();
+      appState.mediations.unshift({
+        id: `med-${Date.now()}`,
+        kind: `Mensagem-Eu`,
+        date: formatNowPt(),
+        month: appState.selectedMonth === `ALL` ? appState.activeEntryMonth : appState.selectedMonth,
+        title: `Mediação com Mensagem-Eu`,
+        detail: phrase,
+        repair: `Acordo de diálogo assertivo`,
+        resolved: false
+      });
+      renderMediations();
+      persistState();
+      showBanner(`imsg-feedback`, `Mediação registrada no diário da turma para acompanhamento quinzenal.`, false);
+    }
+
+    async function copyIMessage() {
+      const phrase = getComposedIMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(phrase);
+          showBanner(`imsg-feedback`, `Frase copiada para a área de transferência.`, false);
+          return;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+      showBanner(`imsg-feedback`, `Frase pronta acima para leitura em voz alta na roda de diálogo.`, false);
+    }
+
+    function toggleMediationResolved(id) {
+      appState.mediations.forEach(function (m) {
+        if (m.id === id) m.resolved = !m.resolved;
+      });
+      renderMediations();
+      persistState();
+    }
+
+    function renderMediations() {
+      const list = document.getElementById(`mediation-log-list`);
+      const countEl = document.getElementById(`mediation-count`);
+      const filtered = appState.selectedMonth === `ALL`
+        ? appState.mediations
+        : appState.mediations.filter(function (m) { return m.month === appState.selectedMonth; });
+
+      if (countEl) countEl.textContent = String(filtered.length);
+      if (!list) return;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <strong>Nenhuma mediação ou incidente registrado</strong>
+            <span>Aqui ficarão salvos os acidentes registrados na placa da CIPA e as Mensagens-Eu construídas pela turma para checagem quinzenal.</span>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(function (m) {
+        const isIncident = m.kind === `Acidente de Convivência`;
+        const badgeClass = m.resolved ? `badge-green` : (isIncident ? `badge-red` : `badge-ochre`);
+        const statusText = m.resolved ? `Acompanhado / Resolvido` : (isIncident ? `Incidente em acompanhamento` : `Diálogo pactuado`);
+        return `
+          <div class="log-item">
+            <div class="log-item-head">
+              <span class="badge ${badgeClass}">${escapeHtml(statusText)}</span>
+              <span class="mono-label">${escapeHtml(m.month)} • ${escapeHtml(m.date)}</span>
+            </div>
+            <strong>${escapeHtml(m.title)}</strong>
+            <div>${escapeHtml(m.detail)}</div>
+            <div style="display: flex; justify-content: flex-end; gap: var(--space-xs);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleMediationResolved('${m.id}')">
+                ${m.resolved ? `Reabrir` : `Marcar como Resolvido`}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function handleResetMural(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinício?`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar Mural`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar Mural`;
+      appState = createDefaultState();
+      initDraftEmotions();
+      renderAll();
+      persistState();
+      showBanner(`cipa-feedback`, `Mural reiniciado para os combinados base do ano letivo.`, false);
+    }
+
+    function exportMuralCsv() {
+      const lines = [
+        `Tipo,Data,Mes,Categoria,Descricao,Detalhe`
+      ];
+      lines.push(`CIPA,${appState.cipa.lastUpdated || `-`},-,Contagem Atual,${appState.cipa.currentDays} dias,Recorde: ${appState.cipa.recordDays} dias`);
+      appState.thermoLogs.forEach(function (t) {
+        const meta = CLIMATE_LEVELS[t.level] || CLIMATE_LEVELS[4];
+        const safeNote = (t.note || ``).replace(/"/g, `""`);
+        lines.push(`Termometro,${t.date},${t.month},"${meta.short} (${t.level}/5)","${safeNote}",""`);
+      });
+      appState.mediations.forEach(function (m) {
+        const safeDetail = (m.detail || ``).replace(/"/g, `""`);
+        lines.push(`"${m.kind}",${m.date},${m.month},"${m.title}","${safeDetail}","${m.resolved ? `Resolvido` : `Em acompanhamento`}"`);
+      });
+      const csvContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `mural-convivencia-escolar.csv`
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `mural-convivencia-escolar.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function renderAll() {
+      renderMonthStrip();
+      renderCipaPanel();
+      renderEmotionTallyInputs();
+      renderThermometerViews();
+      renderAgreements();
+      renderMediations();
+      updateIMessagePreview();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      initDraftEmotions();
+      await loadState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
